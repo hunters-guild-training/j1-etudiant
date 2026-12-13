@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Contrat du Tresor royal (fictif, ecrit pour le cours). -->
+<wsdl:definitions name="TresorRoyal"
+    xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:xsd="http://www.w3.org/2001/XMLSchema"
+    xmlns:tns="http://tresor.royaume.example/paiement"
+    targetNamespace="http://tresor.royaume.example/paiement">
+
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tresor.royaume.example/paiement" elementFormDefault="qualified">
+      <xsd:element name="PayerRequest">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="identifiantQuete" type="xsd:long"/>
+            <xsd:element name="montant" type="xsd:decimal"/>
+            <xsd:element name="devise" type="tns:Devise"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:element name="PayerResponse">
+        <xsd:complexType>
+          <xsd:sequence>
+            <xsd:element name="numeroRecu" type="xsd:string"/>
+          </xsd:sequence>
+        </xsd:complexType>
+      </xsd:element>
+      <xsd:simpleType name="Devise">
+        <xsd:restriction base="xsd:string">
+          <xsd:enumeration value="COURONNE"/>
+          <xsd:enumeration value="FLORIN"/>
+          <xsd:enumeration value="ORENS"/>
+        </xsd:restriction>
+      </xsd:simpleType>
+    </xsd:schema>
+  </wsdl:types>
+
+  <wsdl:message name="PayerInput"><wsdl:part name="parameters" element="tns:PayerRequest"/></wsdl:message>
+  <wsdl:message name="PayerOutput"><wsdl:part name="parameters" element="tns:PayerResponse"/></wsdl:message>
+
+  <wsdl:portType name="TresorPort">
+    <wsdl:operation name="Payer">
+      <wsdl:input message="tns:PayerInput"/>
+      <wsdl:output message="tns:PayerOutput"/>
+    </wsdl:operation>
+  </wsdl:portType>
+
+  <wsdl:binding name="TresorBinding" type="tns:TresorPort">
+    <soap:binding style="document" transport="http://schemas.xmlsoap.org/soap/http"/>
+    <wsdl:operation name="Payer">
+      <soap:operation soapAction="http://tresor.royaume.example/paiement/Payer"/>
+      <wsdl:input><soap:body use="literal"/></wsdl:input>
+      <wsdl:output><soap:body use="literal"/></wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+
+  <wsdl:service name="TresorService">
+    <wsdl:port name="TresorPort" binding="tns:TresorBinding">
+      <soap:address location="https://tresor.royaume.example/services/paiement"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

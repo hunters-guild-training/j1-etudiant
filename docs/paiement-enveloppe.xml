@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Message enregistre (fictif). L'en-tete de securite est illustratif : la signature n'est pas reelle. -->
+<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/"
+               xmlns:wsse="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-secext-1.0.xsd"
+               xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+               xmlns:pay="http://tresor.royaume.example/paiement">
+  <soap:Header>
+    <wsse:Security>
+      <ds:Signature>
+        <ds:SignatureValue>BASE64-ILLUSTRATIF-PAS-UNE-VRAIE-SIGNATURE</ds:SignatureValue>
+      </ds:Signature>
+    </wsse:Security>
+  </soap:Header>
+  <soap:Body>
+    <pay:PayerRequest>
+      <pay:identifiantQuete>1</pay:identifiantQuete>
+      <pay:montant>500.00</pay:montant>
+      <pay:devise>COURONNE</pay:devise>
+    </pay:PayerRequest>
+  </soap:Body>
+</soap:Envelope>
